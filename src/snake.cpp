@@ -112,10 +112,10 @@ bool Snake::collided() {
 
   Node *actual = this->head->next;
 
-  return col_rec(actual);
+  return colide_recursive(actual);
 }
 
-bool Snake::col_rec(Node *actual) {
+bool Snake::colide_recursive(Node *actual) {
 
   if (actual == nullptr) {
     return false;
@@ -126,5 +126,5 @@ bool Snake::col_rec(Node *actual) {
     return true;
   }
 
-  return Snake::col_rec(actual->next);
+  return Snake::colide_recursive(actual->next);
 }

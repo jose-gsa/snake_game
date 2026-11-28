@@ -7,6 +7,9 @@
 #include <SFML/Window.hpp>
 #include <stdexcept>
 
+// All assets are 64x64, origin must be in center
+#define SPRITE_ORIGIN {32.f, 32.f}
+
 SfmlUI::SfmlUI(int mapWidth, int mapHeight, int tileSize)
     : window(sf::VideoMode({(unsigned int)(mapWidth * tileSize),
                             (unsigned int)(mapHeight * tileSize)}),
@@ -24,7 +27,7 @@ SfmlUI::SfmlUI(int mapWidth, int mapHeight, int tileSize)
   textureApple.setSmooth(false);
   spriteApple.setTexture(textureApple, true);
 
-  // All assets are 16x16
+  // All assets are 64x64
   float scaleX = (float)tileSize / textureApple.getSize().x;
   float scaleY = (float)tileSize / textureApple.getSize().y;
 
@@ -36,7 +39,7 @@ SfmlUI::SfmlUI(int mapWidth, int mapHeight, int tileSize)
   textureSnakeHead.setSmooth(false);
   spriteSnakeHead.setTexture(textureSnakeHead, true);
   spriteSnakeHead.setScale({scaleX, scaleY});
-  spriteSnakeHead.setOrigin({8.f, 8.f});
+  spriteSnakeHead.setOrigin(SPRITE_ORIGIN);
 
   if (!textureSnakeBody.loadFromFile("assets/body.png")) {
     throw std::runtime_error("Could not load assets/body.png");
@@ -44,7 +47,7 @@ SfmlUI::SfmlUI(int mapWidth, int mapHeight, int tileSize)
   textureSnakeBody.setSmooth(false);
   spriteSnakeBody.setTexture(textureSnakeBody, true);
   spriteSnakeBody.setScale({scaleX, scaleY});
-  spriteSnakeBody.setOrigin({8.f, 8.f});
+  spriteSnakeBody.setOrigin(SPRITE_ORIGIN);
 
   if (!textureSnakeTail.loadFromFile("assets/tail.png")) {
     throw std::runtime_error("Could not load assets/tail.png");
@@ -52,7 +55,7 @@ SfmlUI::SfmlUI(int mapWidth, int mapHeight, int tileSize)
   textureSnakeTail.setSmooth(false);
   spriteSnakeTail.setTexture(textureSnakeTail, true);
   spriteSnakeTail.setScale({scaleX, scaleY});
-  spriteSnakeTail.setOrigin({8.f, 8.f});
+  spriteSnakeTail.setOrigin(SPRITE_ORIGIN);
 
   if (!textureSnakeTurn.loadFromFile("assets/turn.png")) {
     throw std::runtime_error("Could not load assets/turn.png");
@@ -60,14 +63,14 @@ SfmlUI::SfmlUI(int mapWidth, int mapHeight, int tileSize)
   textureSnakeTurn.setSmooth(false);
   spriteSnakeTurn.setTexture(textureSnakeTurn, true);
   spriteSnakeTurn.setScale({scaleX, scaleY});
-  spriteSnakeTurn.setOrigin({8.f, 8.f});
+  spriteSnakeTurn.setOrigin(SPRITE_ORIGIN);
 
   if (!textureGrassLight.loadFromFile("assets/grass2.png")) {
     throw std::runtime_error("Could not load assets/grass2.png");
   }
   textureGrassLight.setSmooth(false);
   spriteGrassLight.setTexture(textureGrassLight, true);
-  spriteGrassLight.setScale({scaleX, scaleY});
+  spriteGrassLight.setScale(SPRITE_ORIGIN);
 
   if (!textureGrassDark.loadFromFile("assets/grass1.png")) {
     throw std::runtime_error("Could not load assets/grass1.png");

@@ -26,7 +26,7 @@ class Snake {
   Direction actualDirection;
   bool mustGrow;
 
-  bool col_rec(Node *actual);
+  bool colide_recursive(Node *actual);
 
 public:
   Snake(int x, int y);
